@@ -2,10 +2,10 @@ This page explains you how to install AkariEngine. (Note: this documentation ass
 
 **Disclaimer** This guide assumes your digital literacy and your prior knowledge of running basic HTTP servers.
 
-## Install nodejs
+## Installing nodejs
 Although newer versions should also work, AkariEngine has been tested for nodejs-lts. Please consult [nodejs documentation](https://nodejs.org/en/download/package-manager/). It is recommanded that you install nodejs 16.x.
 
-## Install DBMS
+## Installing DBMS
 AkariEngine supports `sqlite3` and `mariadb`. You need to install one of them. Although either of them can be used, it is recommended that you use sqlite3 if you are not familiar with `mariadb`.
 
 **EITHER**
@@ -50,7 +50,7 @@ $ npm i mariadb --save
 $ npm i sqlite3 --save
 ```
 
-## Create configuration file
+## Creating configuration file
 AkariEngine requires a configuration file named `LocalSettings.json`, located at the same directory with `src/server.js`. An example configuration file is supplied for you. Copy that file to create a configuration file:
 ```
 $ cp LocalSettings_Example.json LocalSettings.json
@@ -98,7 +98,7 @@ sqlite3> INSERT INTO permissions VALUES(0,"Admin","grant","",0,0);
 
 Then, you need to grant other permissions via web UI. Open up `(server address):(port)/admin/grant`, type your name in, and then grant every permissions (or the ones if you want, but **do** grant `admin`). **YOU MUST NOT REMOVE `grant` PERMISSION FROM YOURSELF UNLESS YOU HAVE GRANTED TO SOMEONE ELSE.** If you accidentally removed it from yourself, you need to undergo the process illustrated in this section again.
 
-## reverse proxy
+## Reverse Proxy
 If you want to setup a reverse proxy, it is advised to use the following settings (written in `nginx`):
 ```
 location /
@@ -121,5 +121,5 @@ location /
         }
 ```
 
-## End of setup
+## End of Setup
 Your setup is now complete. Please consult the [[Administration Guideline]].
