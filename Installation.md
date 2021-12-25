@@ -98,7 +98,7 @@ sqlite3> INSERT INTO permissions VALUES(0,"Admin","grant","",0,0);
 
 Then, you need to grant other permissions via web UI. Open up `(server address):(port)/admin/grant`, type your name in, and then grant every permissions (or the ones if you want, but **do** grant `admin`). **YOU MUST NOT REMOVE `grant` PERMISSION FROM YOURSELF UNLESS YOU HAVE GRANTED TO SOMEONE ELSE.** If you accidentally removed it from yourself, you need to undergo the process illustrated in this section again.
 
-## Reverse Proxy
+## (Optional) Reverse Proxy
 If you want to setup a reverse proxy, it is advised to use the following settings (written in `nginx`):
 ```
 location /
