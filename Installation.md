@@ -123,3 +123,5 @@ location /
 
 ## End of Setup
 Your setup is now complete. Please consult the [[Administration Guideline]].
+
+Please note that, until you make the first edit, errors will be shown from the console as `RecentChanges` feature does not work correctly if there is no edit at all. The issue will be rectified as you make the first edit.
