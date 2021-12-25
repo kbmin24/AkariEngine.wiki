@@ -1,6 +1,6 @@
 This page explains you how to install AkariEngine. (Note: this documentation assumes the use of Ubuntu or Debian, yet procedures should be similar for Windows as well. It has been tested that AkariEngine works on Windows, without any special configurations.)
 
-**Disclaimer** This guide assumes your digital literacy and your prior knowledge of running basic HTTP servers.
+**Disclaimer** This guide assumes your digital literacy and prior knowledge of running basic HTTP servers.
 
 ## Installing nodejs
 Although newer versions should also work, AkariEngine has been tested for nodejs-lts. Please consult [nodejs documentation](https://nodejs.org/en/download/package-manager/). It is recommanded that you install nodejs 16.x.
