@@ -1,4 +1,6 @@
 This page contains informations concerning managing the wiki.
+## favicon
+The favicon is located at `/src/public/favicon.ico`. You can replace this file to change the favicon.
 ## Permissions
 Permissions can be granted by a user with `grant` permission at `/admin/grant`. Following is the list of permissions available.
 * `admin`: This permission does not have any function at its own, but it shows that the user with this permission is an admin. Users with this permission will have _(admin)_ sign in their user page. Also, they will be able to enter the admin page(`/admin`). (However, individual admin pages can be accessed without an `admin` permission)
