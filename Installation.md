@@ -21,7 +21,7 @@ AkariEngine supports `sqlite3` and `mariadb`. You need to install one of them. A
 ### Mariadb specific instructions
 You then need to create a blank database and a new account which has access to that database.
 
-## Clone the source code
+## Cloning the source code
 `cd` to any directory that you have write permission, and execute:
 ```
 $ git clone https://github.com/kbmin24/AkariEngine.git
@@ -32,7 +32,7 @@ Then enter to the folder:
 $ cd AkariEngine/src
 ```
 
-## Install dependencies
+## Installing dependencies
 Install dependencies:
 ```
 $ npm i
