@@ -1,5 +1,5 @@
 This page contains informations concerning managing the wiki.
-## favicon
+## Favicon
 The favicon is located at `/src/public/favicon.ico`. You can replace this file to change the favicon.
 ## Permissions
 Permissions can be granted by a user with `grant` permission at `/admin/grant`. Following is the list of permissions available.
