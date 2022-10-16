@@ -1,3 +1,5 @@
+'''WARNING: THIS PAGE IS OUTDATED.'''
+
 This page explains you how to install AkariEngine. (Note: this documentation assumes the use of Ubuntu or Debian, yet procedures should be similar for Windows as well. It has been tested that AkariEngine works on Windows, without any special configurations.)
 
 **Disclaimer** This guide assumes your digital literacy and prior knowledge of running basic HTTP servers.
