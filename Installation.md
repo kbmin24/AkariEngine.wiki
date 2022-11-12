@@ -75,6 +75,9 @@ You then need to open that file with any text editor (`nano`, `vim`, `kate` etc,
 * `privacyPolicy`: link to the privacy policy page. It will be visible in the signup page.
 * `specialPages`: These are entries for the footer.
 
+
+Also, please head to src/view/head.ejs and fill in gtag keys, etc. If they are not applicable to you, you can safely remove those lines.
+
 ## Starting the server
 Start the server:
 
