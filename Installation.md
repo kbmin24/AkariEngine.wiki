@@ -1,4 +1,4 @@
-'''WARNING: THIS PAGE IS OUTDATED.'''
+***WARNING: THIS PAGE IS OUTDATED.***
 
 This page explains you how to install AkariEngine. (Note: this documentation assumes the use of Ubuntu or Debian, yet procedures should be similar for Windows as well. It has been tested that AkariEngine works on Windows, without any special configurations.)
 
@@ -75,8 +75,10 @@ You then need to open that file with any text editor (`nano`, `vim`, `kate` etc,
 * `privacyPolicy`: link to the privacy policy page. It will be visible in the signup page.
 * `specialPages`: These are entries for the footer.
 
-
 Also, please head to src/view/head.ejs and fill in gtag keys, etc. If they are not applicable to you, you can safely remove those lines.
+
+## Create uploads folder
+Please create 'uploads' folder inside `/src/public`.
 
 ## Starting the server
 Start the server:
