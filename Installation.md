@@ -5,7 +5,7 @@ This page explains you how to install AkariEngine. (Note: this documentation ass
 **Disclaimer** This guide assumes your digital literacy and prior knowledge of running basic HTTP servers.
 
 ## Installing nodejs
-Although newer versions should also work, AkariEngine has been tested for nodejs-lts. Please consult [nodejs documentation](https://nodejs.org/en/download/package-manager/). It is recommanded that you install nodejs 16.x.
+Although newer versions should also work, AkariEngine has been tested for nodejs-lts. Please consult [nodejs documentation](https://nodejs.org/en/download/package-manager/). It is recommanded that you install nodejs 18.x.
 
 ## Installing DBMS
 AkariEngine supports `sqlite3` and `mariadb`. You need to install one of them. Although either of them can be used, it is recommended that you use sqlite3 if you are not familiar with `mariadb`.
