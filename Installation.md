@@ -100,7 +100,7 @@ Following SQL query illustrates how this can be achieved using sqlite3 (it shoul
 
 ```
 $ sqlite3 db.sqlite
-sqlite3> INSERT INTO permissions VALUES(0,"Admin","grant","",0,0);
+sqlite3> INSERT INTO permissions VALUES(0,'Admin','grant','','2026-02-08 13:54:00','2026-02-08 13:54:00');
 ```
 
 Then, you need to grant other permissions via web UI. Open up `(server address):(port)/admin/grant`, type your name in, and then grant every permissions (or the ones if you want, but **do** grant `admin`). **YOU MUST NOT REMOVE `grant` PERMISSION FROM YOURSELF UNLESS YOU HAVE GRANTED TO SOMEONE ELSE.** If you accidentally removed it from yourself, you need to undergo the process illustrated in this section again.
