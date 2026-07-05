@@ -48,21 +48,8 @@ AkariEngine requires a configuration file named `LocalSettings.json`, located at
 $ cp LocalSettings_Example.json LocalSettings.json
 ```
 
-You then need to open that file with any text editor (`nano`, `vim`, `kate` etc, but Windows Notepad is not recommended). Following are explanations for the fields.
+You then need to open that file with any text editor (`nano`, `vim`, `kate` etc, but Windows Notepad is not recommended). Read [[LocalSettings]] to learn more about this file. 
 
-* `appname`: Name of the wiki.
-* `port`: port to be used by the nodejs process, **not** the port to be used by the load balancer. The frontend will automatically read this value.
-* `dateTimeFormat`: Format for date and time. Please look at ['Year, month, and day tokens' section of `moment.js` documentation](https://momentjs.com/docs/#/parsing/string-format/).
-* `licence`: String representing the licence to be used in your wiki.
-* `session_secret`: password to encrypt your sessions. you **MUST** change this.
-* `adminEmail`: Email to be displayed at footer.
-* `database`: A section concerned with databases.
-    * `type`: **EITHER** `mariadb` **OR** `sqlite`(without 3). It must match the type of database you are going to use.
-    * Other subsections are self-explanatory.
-    * If you are using `mariadb`, you need to remove `sqlite_options` section, and if you are using `sqlite`, you should remove `mariadb_options` section.
-    * If you are using `sqlite`, the `storage` property is **relative to the directory of `server.js`**(i.e. `src/`). Also, as long as you have a write permission to that directory, the engine will create the file for you.
-* `privacyPolicy`: link to the privacy policy page. It will be visible in the signup page.
-* `specialPages`: These are entries for the footer.
 
 ### Starting the server
 There are many ways to run the server, but using `pm2` is recommended. First install `pm2`:
