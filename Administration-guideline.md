@@ -38,3 +38,6 @@ The admin log is visible to everyone and contains every actions concerning admin
 Developer menu is a console to perform some niche operations, such as reindexing pages and generating encrypted passwords. To use the developer menu, head to `/developer`. Type `help` to see the list of available commands.
 
 `developer` permission is required to use the developer menu.
+
+## LocalSettings.json
+`LocalSettings.json` is AkariEngine's settings file. Read [[LocalSettings]] for more information.
