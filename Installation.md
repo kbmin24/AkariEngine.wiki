@@ -77,6 +77,55 @@ $ pm2 start server.js
 Verify that the backend works by heading to `http://localhost:YOUR_BACKEND_PORT/api/w/FrontPage`. This should give you an error JSON.
 
 ## Installing Frontend
+First, head to the frontend directory.
+```bash
+$ cd ../frontend/
+```
+
+Then, install all dependencies:
+```bash
+$ npm i
+```
+
+Then build the project.
+
+```bash
+$ npm run build
+```
+
+### setting up pm2
+As in the backend, set up `pm2`. Create `ecosystem.config.cjs` and include:
+```js
+module.exports = {
+  apps: [
+    {
+      name: 'AkariFrontend',
+      exec_mode: 'cluster',
+      instances: 'max',
+      script: './node_modules/nuxt/bin/nuxt.mjs',
+      args: 'start'
+    }
+  ]
+}
+```
+
+Then start the frontend using
+```bash
+$ pm2 start ecosystem.config.cjs
+```
+
+## Making pm2 persistant
+In order to make pm2 reload on system reboot, run
+```bash
+$ pm2 startup
+```
+and execute the command it outputs.
+
+Then, run
+```bash
+$ pm2 save
+````
+for it to capture the processes currently running.
 
 ## End of Setup
 Your setup is now complete. Please consult the [[Administration Guideline]].
