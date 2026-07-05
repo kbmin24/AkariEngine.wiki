@@ -1,4 +1,5 @@
 This page contains informations concerning managing the wiki.
+
 ## Favicon
 The favicon is located at `/src/public/favicon.ico`. You can replace this file to change the favicon.
 ## Permissions
@@ -7,11 +8,10 @@ Permissions can be granted by a user with `grant` permission at `/admin/grant`. 
 * `block`: block users or ip addresses.
 * `grant`: grant users permissions. **Great care should be taken for accounts with this permission.**
 * `acl`: Change read/move/edit protection levels. Can also hide specific revisions of the page.
-* `deletepage`: delete a page. **Page once deleted cannot be restored.**
-* `deletefile`: delete a file.
-* `developer`: this permission currently does not have any function.
+* `purgepage`: purge a page. **Page once deleted cannot be restored.**
+* `developer`: allows access to the developer console, available at `/developer`.
 * `loginhistory`: view login history of users.
-* `bypasscaptcha`: users with this permission do not need to fill in CAPTCHA. (CAPTCHAs will still be shown, but they can be ignored)
+* `bypasscaptcha`: users with this permission do not need to complete cloudflare Turnstile. (Turnstile will still be shown, but they can be ignored)
 * `thread`: close/open/move a discussion thread.
 
 ## Admin page
@@ -22,12 +22,19 @@ When a user misbehaves (e.g. Vandalism), you can block the user. Depending on wh
 
 Note that when you are blocking an IP address, you should block using the [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing), a notation used to represent a range of IP addresses.
 
-Let's say we are looking at the ip address `127.0.1`. The 'range' that contains it can be represented as:
+Consider the ip address `127.0.1`. The 'range' that contains it can be represented as:
 * `/16`: 127.0.xxx.xxx (0 <= xxx <= 255)
 * `/24`: 127.0.0.xxx
 * `/32`: 127.0.0.1
 
 When you are unblocking the user/IP, just enter in same username / IP 'range' and choose 'unblock' for the 'block for' field.
 
+Starting AkariEngine v4.1, AkariEngine now supports `IPv6`. You may block any valid IPv6 CIDR range.
+
 ## Admin log
-The admin log is visible to everyone and contains every actions concerning administration of the wiki, i.e. viewing login history, blocking, etc (but not anything concerning threads). It can be found via `Tools > admin log` or `/adminlog`.
+The admin log is visible to everyone and contains every actions concerning administration of the wiki, i.e. viewing login history, blocking, etc (except concerning threads). It can be found via `Tools > admin log` or `/adminlog`. Note that admin log is visible to everyone.
+
+## Developer menu
+Developer menu is a console to perform some niche operations, such as reindexing pages and generating encrypted passwords. To use the developer menu, head to `/developer`. Type `help` to see the list of available commands.
+
+`developer` permission is required to use the developer menu.
