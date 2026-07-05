@@ -127,6 +127,28 @@ $ pm2 save
 ````
 for it to capture the processes currently running.
 
+## Creating Reverse Proxy
+Since there are two services running, we need a reverse proxy to route the traffic. Configure your reverse proxy so that it routes `/lib' and `/socket.io/` to the backend, where `/socket.io/` gets Websocket upgrade. Route rest of the traffic to the backend. Rest of the proxy is handled by the frontend.
+
+Example configuration:
+```xml
+RewriteEngine On
+RewriteCond %{HTTP:Upgrade} =websocket [NC]
+RewriteCond %{HTTP:Connection} upgrade [NC]
+RewriteRule ^/socket\.io/(.*) ws://127.0.0.1:2000/socket.io/$1 [P,L]
+ProxyPass        /lib/       http://127.0.0.1:2000/lib/
+ProxyPassReverse /lib/       http://127.0.0.1:2000/lib/s/
+ProxyPass        /socket.io/ http://127.0.0.1:2000/socket.io/
+ProxyPassReverse /socket.io/ http://127.0.0.1:2000/socket.io/
+ProxyPass        /           http://127.0.0.1:3000/
+ProxyPassReverse /           http://127.0.0.1:3000/
+```
+
+## Creating Admin account
+Head to `https://wiki.address/signup` to create an admin account. First user to join the wiki will be given `admin` and `grant` permission.
+
+You might opt to give more permission to the Admin account. In such case, head to `/admin/grant` to grant further permission.
+
 ## End of Setup
 Your setup is now complete. Please consult the [[Administration Guideline]].
 
