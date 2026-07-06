@@ -103,8 +103,12 @@ Syntax: `[age(YYYY-MM-DD)]` or `[agek(YYYY-MM-DD)]`
 Computes the age of a person. `agek` computes using the Korean age system.
 
 ### map
-Syntax: `[map(x=...,y=...,width=...,height=...,z=...,pin1=x1,y1(,name1),pin2=x2,y2(,name2),...)]`
+Syntax:
+```[map(x=...,y=...,width=...,height=...,z=...,pin1=x1,y1(,name1),pin2=x2,y2(,name2),...)]```
 Here, x and y are required.
+
+Example:
+```[map(x=33.29714120190063, y=126.28835418456127, width=100%, height=250px)]```
 
 Note that `pinN` inserts a pin on the map. After a pinN must follow x and y coordinates of the pin. You Anything that comes before the next `pinN` is considered the label.
 
