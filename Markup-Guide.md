@@ -117,3 +117,14 @@ Example:
 Note that `pinN` inserts a pin on the map. After a pinN must follow x and y coordinates of the pin. You Anything that comes before the next `pinN` is considered the label.
 
 Inserts a map using the Openstreet API.
+
+
+### pagecount
+Syntax: `[pagecount]`
+
+Displays the number of pages on the Wiki.
+
+### syntax
+Syntax: `[syntax]{{language, code...}}`
+
+## Table
