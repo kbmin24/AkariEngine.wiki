@@ -65,7 +65,7 @@ Quotes within quotes are also supported such as,
 ```
 Each line **must not** start with a space.
 
-# Macro
+## Macro
 Using macros is a powerful way to dynamically generate content.
 
 Calling a macro works like `[macroname(arg1,arg2...)]`.
@@ -75,15 +75,37 @@ You may also invoke them using a multiline syntax:
 [macroname]{{multiline
 argument}}
 ```
-## F\file
+### file
 Syntax: `[file(filename.jpg, width=300px, height=300px)]`
 width and height are optional.
 
-## youtube
+### youtube
 Syntax: `[youtube(link id)]`
 Here note that `link id` is the value that comes after `watch?v=` in a Youtube link.
 
-## color
+### color
 Syntax: `[color(text, color)]`
 
+### br
+Syntax: `[br]`
+Inserts a line break.
 
+### hr
+Syntax: `[hr]`
+Inserts a horizontal line.
+
+### dday
+Syntax: `[dday(YYYY-MM-DD)]`
+Counts the number of days left (or passed) until/from a certain date.
+
+### age, agek
+Syntax: `[age(YYYY-MM-DD)]` or `[agek(YYYY-MM-DD)]`
+Computes the age of a person. `agek` computes using the Korean age system.
+
+### map
+Syntax: `[map(x=...,y=...,width=...,height=...,z=...,pin1=x1,y1(,name1),pin2=x2,y2(,name2),...)]
+Here, x and y are required.
+
+Note that `pinN` inserts a pin on the map. After a pinN must follow x and y coordinates of the pin. You Anything that comes before the next `pinN` is considered the label.
+
+Inserts a map using the Openstreet API.
