@@ -179,3 +179,6 @@ will be rendered as
 * `bgcolor=...`: Defines the cell's border color. Alternatively `backgroundcolor`. If an option provides no option name (e.g. just comes like `[#abcdef]` it will fallback to bgcolor.
 * `width=...`: Defines the cell's width.
 * `height=...`: Defines the cell's height.
+
+## Parser options
+To turn off (or on) categories list at the top of the page, add `Option category on` or `Option category off` to the top of the page.
