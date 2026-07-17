@@ -146,3 +146,30 @@ These options affect table-wide rendering. They should come at the first cell.
 * `tableborderwidth=...`: Defines border width. Should be a valid HTML width, such as `px` or `%`.
 * `tablebgcolor=...`: Alternatively `tablebackgroundcolor`. Defines the table's background color.
 * `tablewidth=...`: Defines table's width.
+* `tablemaxwidth=...`: To be used with `tablewidth`. Defines the maximum width to which the table can grow (for example, when tablewidth is defined using `%`)
+* `tableheight=...`: Defines table's height.
+* `nomargin`: Eliminates margin from the table.
+
+### Row level option
+This must come at the first cell of the row.
+* `rowbgcolor`: Alternatively `rowbackgroundcolor`. Defines background color for the row.
+
+### Cell level option
+* `-n` (where `n` is a number): horizontally spans cells. For example, `-2` will cell two cells (or, one to the right). For example,
+```
+||[-3] Colors||
+|| R || G || B ||
+```
+will be rendered as
+<table>
+  <tbody>
+    <tr>
+      <td colspan="3">Colors</td>
+    </tr>
+    <tr>
+      <td>R</td>
+      <td>G</td>
+      <td>B</td>
+    </tr>
+  </tbody>
+</table>
