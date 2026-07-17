@@ -173,3 +173,9 @@ will be rendered as
     </tr>
   </tbody>
 </table>
+* `|n` (where `n` is a number): Horizontally spans cells.
+* `(` `:` `)`: Aligns cell contents to the left, center, right, respectively.
+* `^` `=` `v`: Aligns cell contents to the top, center, bottom, respectively.
+* `bgcolor=...`: Defines the cell's border color. Alternatively `backgroundcolor`. If an option provides no option name (e.g. just comes like `[#abcdef]` it will fallback to bgcolor.
+* `width=...`: Defines the cell's width.
+* `height=...`: Defines the cell's height.
