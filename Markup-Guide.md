@@ -114,7 +114,7 @@ Example:
 [map(x=33.29714120190063, y=126.28835418456127, width=100%, height=250px)]
 ```
 
-Note that `pinN` inserts a pin on the map. After a pinN must follow x and y coordinates of the pin. You Anything that comes before the next `pinN` is considered the label.
+Note that `pinN` inserts a pin on the map. After a pinN must follow x and y coordinates of the pin. Anything that comes before the next `pinN` is considered the label.
 
 Inserts a map using the Openstreet API.
 
@@ -128,3 +128,21 @@ Displays the number of pages on the Wiki.
 Syntax: `[syntax]{{language, code...}}`
 
 ## Table
+Any collection of line(s) that start and end with `||` will be rendered as a table. To divide cells, place `||`. For example,
+```
+|| A || B ||
+|| C || D ||
+```
+will be a 2x2 table.
+
+To define rendering options to table (or cell), add `[...]` to the start of each cell. Options must come before any content inside the cell. Note that you may chain options by putting them back to back.
+
+For example, `||[bgcolor=#eeeeee] Text ||` is valid but `||[bgcolor=#eeeeee] Text [width=300px]||` is not.
+
+### Table level options
+These options affect table-wide rendering. They should come at the first cell.
+* `tablefloat=(left|center|right)`: Places table on the desired position on the screen.
+* `tablebordercolor=...`: Defines border color of the table. Color must be a valid HTML color, such as hex, rgb(...), color name (e.g. `black`).
+* `tableborderwidth=...`: Defines border width. Should be a valid HTML width, such as `px` or `%`.
+* `tablebgcolor=...`: Alternatively `tablebackgroundcolor`. Defines the table's background color.
+* `tablewidth=...`: Defines table's width.
