@@ -63,6 +63,8 @@ $ pm2 start server.js
 
 Verify that the backend works by heading to `http://localhost:YOUR_BACKEND_PORT/api/w/FrontPage`. This should give you an error JSON.
 
+**Warning**: Allocating more than one threads will break parts of the website using `socket.io`, such as the discussions page.
+
 ## Installing Frontend
 First, head to the frontend directory.
 ```bash
