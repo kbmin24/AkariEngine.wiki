@@ -117,9 +117,9 @@ $ pm2 save
 for it to capture the processes currently running.
 
 ## Creating Reverse Proxy
-Since there are two services running, we need a reverse proxy to route the traffic. Configure your reverse proxy so that it routes `/lib' and `/socket.io/` to the backend, where `/socket.io/` gets Websocket upgrade. Route rest of the traffic to the backend. Rest of the proxy is handled by the frontend.
+Since there are two services running, we need a reverse proxy to route the traffic. Configure your reverse proxy so that it routes `/lib` and `/socket.io/` to the backend, where `/socket.io/` gets Websocket upgrade. Route rest of the traffic to the backend. Rest of the proxy is handled by the frontend.
 
-Example configuration:
+Example configuration (Apache httpd):
 ```xml
 RewriteEngine On
 RewriteCond %{HTTP:Upgrade} =websocket [NC]
