@@ -1,7 +1,7 @@
 This page explains you how to install AkariEngine.
 
 ## Installing nodejs
-Although newer versions should also work, AkariEngine has been tested for nodejs-lts. Please consult [nodejs documentation](https://nodejs.org/en/download/package-manager/). ***AkariEngine was tested on Nodejs v24.12.0***.
+Although newer versions should also work, ***AkariEngine was tested on Nodejs v24.12.0***. Please consult [nodejs documentation](https://nodejs.org/en/download/package-manager/). 
 
 ## Cloning the repository
 First, clone the repository:
