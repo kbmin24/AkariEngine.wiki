@@ -173,6 +173,7 @@ will be rendered as
     </tr>
   </tbody>
 </table>
+
 * `|n` (where `n` is a number): Horizontally spans cells.
 * `(` `:` `)`: Aligns cell contents to the left, center, right, respectively.
 * `^` `=` `v`: Aligns cell contents to the top, center, bottom, respectively.
