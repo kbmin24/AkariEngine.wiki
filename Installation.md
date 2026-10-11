@@ -27,16 +27,6 @@ If you installed `mariadb`, create a new database account and a database accessi
 ### Installing backend
 First, install a compatible DB connector.
 
-**EITHER**
-```
-$ npm i mariadb --save
-```
-
-**OR**
-```
-$ npm i sqlite3 --save
-```
-
 Then install all dependencies:
 ```bash
 $ npm i
