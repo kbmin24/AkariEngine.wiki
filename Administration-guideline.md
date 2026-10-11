@@ -45,7 +45,7 @@ Developer menu is a console to perform some niche operations, such as reindexing
 ## (Optional) MeiliSearch
 Meilisearch provides efficient, comprehensive full text search to your service. Without Meilisearch, AkariEngine will default to slow LIKE search from your SQL server.
 
-Follow [https://www.meilisearch.com/docs/resources/self_hosting/getting_started/install_locally](Meilisearch website instructions) to install Meilisearch. Then, add the following directive to your `LocalSettings.json`:
+Follow [Meilisearch website instructions](https://www.meilisearch.com/docs/resources/self_hosting/getting_started/install_locally) to install Meilisearch. Then, add the following directive to your `LocalSettings.json`:
 ```json
 "meilisearch": {
     "enabled": true,
@@ -58,7 +58,7 @@ Follow [https://www.meilisearch.com/docs/resources/self_hosting/getting_started/
 Without caching, your AkariEngine server will render a page every single time it loads. Setting up Redis solves this by caching your rendered wikitext. Another benefit is that enabling Redis will allow you to run multiple instances of your server, which is otherwise impossible due to socket issues.
 * Note: you will need to configure concurrent servers yourself using pm2. Enabling Redis does not do that by default.
 
-Follow [https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/](Redis website instructions) to install Redis. Then, add the following directive to your `LocalSettings.json`:
+Follow [Redis website instructions](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/) to install Redis. Then, add the following directive to your `LocalSettings.json`:
 ```json
 "redis": {
     "enabled": true,
