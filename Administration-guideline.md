@@ -41,3 +41,28 @@ Developer menu is a console to perform some niche operations, such as reindexing
 
 ## LocalSettings.json
 `LocalSettings.json` is AkariEngine's settings file. Read [[LocalSettings]] for more information.
+
+## (Optional) MeiliSearch
+Meilisearch provides efficient, comprehensive full text search to your service. Without Meilisearch, AkariEngine will default to slow LIKE search from your SQL server.
+
+Follow [https://www.meilisearch.com/docs/resources/self_hosting/getting_started/install_locally](Meilisearch website instructions) to install Meilisearch. Then, add the following directive to your `LocalSettings.json`:
+```json
+"meilisearch": {
+    "enabled": true,
+    "host": "http://127.0.0.1:(port)",
+    "apiKey": "(api key)"
+},
+```
+
+## (Optional) Redis
+Without caching, your AkariEngine server will render a page every single time it loads. Setting up Redis solves this by caching your rendered wikitext. Another benefit is that enabling Redis will allow you to run multiple instances of your server, which is otherwise impossible due to socket issues.
+* Note: you will need to configure concurrent servers yourself using pm2. Enabling Redis does not do that by default.
+
+Follow [https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/](Redis website instructions) to install Redis. Then, add the following directive to your `LocalSettings.json`:
+```json
+"redis": {
+    "enabled": true,
+    "host": "redis://127.0.0.1:(port)",
+    "password": "(password)"
+},
+```
