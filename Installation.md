@@ -40,21 +40,6 @@ $ cp LocalSettings_Example.json LocalSettings.json
 
 You then need to open that file with any text editor (`nano`, `vim`, `kate` etc, but Windows Notepad is not recommended). Read [[LocalSettings]] to learn more about this file. 
 
-
-### Starting the server
-There are many ways to run the server, but using `pm2` is recommended. First install `pm2`:
-```bash
-$ sudo npm i pm2 --save
-```
-Then start the frontend:
-```
-$ pm2 start server.js
-```
-
-Verify that the backend works by heading to `http://localhost:YOUR_BACKEND_PORT/api/w/FrontPage`. This should give you an error JSON.
-
-**Warning**: Allocating more than one threads will break parts of the website using `socket.io`, such as the discussions page. Alternatively, you may [[Install Redis|Administration guideline]] and allocate multiple threads.
-
 ## Installing Frontend
 First, head to the frontend directory.
 ```bash
@@ -72,26 +57,50 @@ Then build the project.
 $ npm run build
 ```
 
-### setting up pm2
-As in the backend, set up `pm2`. Create `ecosystem.config.cjs` and include:
+## Setting up pm2
+There are many ways to run the server, but using `pm2` is recommended. First install `pm2`:
+```bash
+$ sudo npm i pm2
+```
+Then create `ecosystem.config.cjs` and include:
 ```js
+let path = require('path')
 module.exports = {
-  apps: [
+  apps: [{
+      name: 'akari-backend',
+      cwd: path.join(__dirname, 'AkariEngine'),
+      script: './server.js',
+      exec_mode: 'fork',
+      instances: 1,
+      env: {
+        NODE_ENV: 'production'
+      }
+    },
     {
-      name: 'AkariFrontend',
+      name: 'akari-frontend',
+      cwd: path.join(__dirname, 'AkariEngine/frontend'),
+      script: './.output/server/index.mjs',
       exec_mode: 'cluster',
       instances: 'max',
-      script: './node_modules/nuxt/bin/nuxt.mjs',
-      args: 'start'
+      env: {
+        NODE_ENV: 'production',
+        HOST: '127.0.0.1',
+        PORT: '3000'
+      }
     }
   ]
 }
 ```
+configure cwd to fit your needs.
 
 Then start the frontend using
 ```bash
 $ pm2 start ecosystem.config.cjs
 ```
+
+
+**Note**: Note how the backend only receives one thread. This is generally a bad practice, but is needed here because allocating more than one threads will break parts of the website using `socket.io`, such as the discussions page. To resolve this, you may [[Install Redis|Administration guideline]] and allocate multiple threads to backend again.
+
 
 ## Making pm2 persistant
 In order to make pm2 reload on system reboot, run
@@ -123,8 +132,17 @@ ProxyPass        /           http://127.0.0.1:3000/
 ProxyPassReverse /           http://127.0.0.1:3000/
 ```
 
+Or for Caddy:
+```
+wiki.example.com {
+    @static path /socket.io /socket.io/* /css/* /lib/*
+    reverse_proxy @static localhost:2000
+    reverse_proxy localhost:3000
+}
+```
+
 ## Creating Admin account
-Head to `https://wiki.address/signup` to create an admin account. First user to join the wiki will be given `admin` and `grant` permission.
+Head to `https://wiki.example.com/signup` to create an admin account. First user to join the wiki will be given `admin` and `grant` permission.
 
 You might opt to give more permission to the Admin account. In such case, head to `/admin/grant` to grant further permission.
 
